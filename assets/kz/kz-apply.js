@@ -31,6 +31,33 @@
   frame.removeAttribute('data-tally-src');
   frame.src = embedded.toString();
 
+  // Tally scrolls the frame's top edge to the very top of the window when a new form page
+  // opens, which hides the start of that page under the sticky bars. Re-align it so it
+  // honours the iframe's scroll-margin-top (also covers frames left partly under the bars).
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow) return;
+    var data = e.data;
+    if (typeof data === 'string') {
+      if (data.indexOf('Tally.FormPageView') === -1) return;
+      try { data = JSON.parse(data); } catch (err) { return; }
+    }
+    if (!data || data.event !== 'Tally.FormPageView') return;
+    setTimeout(function () {
+      var margin = parseFloat(window.getComputedStyle(frame).scrollMarginTop) || 0;
+      if (frame.getBoundingClientRect().top >= margin - 1) return;
+      try { frame.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+      catch (err) { frame.scrollIntoView(true); }
+    }, 60);
+  });
+
+  // Phones: flag when the form occupies the top of the screen so CSS can unpin the header.
+  var card = document.getElementById('application');
+  if (card && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle('kz-form-focus', entries[0].isIntersecting);
+    }, { rootMargin: '0px 0px -60% 0px' }).observe(card);
+  }
+
   function resize() {
     if (window.Tally && typeof window.Tally.loadEmbeds === 'function') window.Tally.loadEmbeds();
   }

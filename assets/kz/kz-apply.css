@@ -65,7 +65,7 @@
 .kz-apply-card__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .kz-apply-card__heading p{margin:0;color:#586073;font-size:14px;line-height:1.6}
 .kz-apply-embed{padding:12px 20px 0}
-.kz-apply-embed iframe{display:block;width:100%;border:0}
+.kz-apply-embed iframe{display:block;width:100%;border:0;scroll-margin-top:calc(68px + 44px + 12px)}
 .kz-apply-fallback{padding:16px 24px 20px;border-top:1px solid #E5DDD0;margin:0;font-size:13px;line-height:1.6;color:#586073}
 .kz-apply-fallback a{color:#18202F;text-underline-offset:4px}
 .kz-apply-fallback a:hover{color:#4A6290}
@@ -77,6 +77,16 @@
   .kz-apply-card{max-height:none}
   .kz-apply-hero__cta{display:inline-flex;gap:14px;align-items:center;background:#FDC469;color:#18202F;padding:16px 26px;font-size:17px;font-weight:700;text-decoration:none;border-radius:3px;align-self:flex-start}
   .kz-cd-bar__cta{display:none}
+  /* Phones: only the header stays pinned, and it steps aside while the form fills the screen
+     (body.kz-form-focus is toggled in kz-apply.js), so the keyboard and fields get the room. */
+  .kz-cd-bar{position:static}
+  body.kz-form-focus > header{position:relative !important}
+  .kz-apply-card{display:flex;flex-direction:column;scroll-margin-top:12px}
+  .kz-apply-embed iframe{scroll-margin-top:12px}
+  /* Put the "open in a new tab" escape hatch above the form, where people can find it */
+  .kz-apply-card__heading{order:0}
+  .kz-apply-fallback{order:1;border-top:0;border-bottom:1px solid #E5DDD0}
+  .kz-apply-embed{order:2}
 }
 @media(max-width:479.98px){
   .kz-apply-stats{gap:8px}
