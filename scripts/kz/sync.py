@@ -35,7 +35,8 @@ def main():
         def swap(m):
             name = m.group(2)
             if name not in partials:
-                raise SystemExit(f'{rel}: no partial named {name}')
+                # Page-owned blocks (e.g. the countdown bar) have no partial; leave them as they are.
+                return m.group(0)
             return f'{m.group(1)}\n{partials[name].rstrip()}\n{m.group(4)}'
 
         new = BLOCK.sub(swap, text)
