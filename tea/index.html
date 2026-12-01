@@ -2,54 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-    <!-- Tea landing page: instant redirect to the Tally form with lead source tagging. -->
+    <!-- Tea bookings are closed. Previously redirected to https://form.kuzana.co/tea (see git history to restore). -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tea with Kuzana</title>
-    <meta name="description" content="Book a tea meeting with Kyle, Kuzana's founder. A casual conversation about your business, your goals and whether Kuzana's investment program is the right fit.">
-    <meta name="robots" content="index, follow">
-    <meta property="og:site_name" content="Kuzana">
-    <meta property="og:url" content="https://kuzana.co/tea/">
-    <meta property="og:title" content="Tea with Kuzana">
-    <meta property="og:description" content="Book a casual tea meeting with Kyle to talk about your business and whether Kuzana is the right fit.">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://kuzana.co/images/kuzana-logo.png">
+    <title>Tea with Kuzana: Bookings Closed</title>
+    <meta name="description" content="Tea bookings with Kuzana are currently closed.">
+    <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://kuzana.co/tea/">
-    <meta http-equiv="refresh" content="2;url=https://form.kuzana.co/tea?source=direct&campaign=tea">
-    <script>
-        // Redirect instantly to the Tally form, tagging the lead's source.
-        // Tally stores hidden fields `source`, `campaign` and `referrer`; utm_* are passed through too.
-        (function () {
-            var params = new URLSearchParams(window.location.search);
-            var source = params.get('source') || params.get('utm_source');
-            if (!source) {
-                var clickIds = { fbclid: 'facebook', ttclid: 'tiktok', gclid: 'google', li_fat_id: 'linkedin', twclid: 'x' };
-                for (var id in clickIds) {
-                    if (params.get(id)) { source = clickIds[id]; break; }
-                }
-            }
-            if (!source && document.referrer) {
-                try {
-                    var host = new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./, '');
-                    var hosts = { 'facebook.com': 'facebook', 'instagram.com': 'instagram', 'linkedin.com': 'linkedin', 'lnkd.in': 'linkedin', 'tiktok.com': 'tiktok', 't.co': 'x', 'x.com': 'x', 'twitter.com': 'x', 'wa.me': 'whatsapp', 'whatsapp.com': 'whatsapp', 'youtube.com': 'youtube' };
-                    source = hosts[host] || (host.indexOf('google.') !== -1 ? 'google' : host);
-                } catch (error) {
-                    // ignore malformed referrer
-                }
-            }
-            source = source || 'direct';
-            var campaign = params.get('campaign') || params.get('utm_campaign') || 'tea';
-            params.set('source', source);
-            params.set('campaign', campaign);
-            if (!params.get('referrer') && document.referrer) params.set('referrer', document.referrer);
-            if (!params.get('utm_source')) params.set('utm_source', source);
-            if (!params.get('utm_campaign')) params.set('utm_campaign', campaign);
-            var target = 'https://form.kuzana.co/tea?' + params.toString();
-            window.__teaTarget = target;
-            var meta = document.querySelector('meta[http-equiv="refresh"]');
-            if (meta) meta.setAttribute('content', '2;url=' + target);
-            window.location.replace(target);
-        })();
-    </script>
     <style>
         body {
             margin: 0;
@@ -71,17 +29,6 @@
         p {
             margin: 0 0 14px;
         }
-        ul {
-            margin: 0 0 20px;
-            padding-left: 20px;
-        }
-        a {
-            color: #0f766e;
-        }
-        .redirect-note {
-            margin-top: 20px;
-            font-size: 0.95rem;
-        }
         .cta-btn {
             display: inline-block;
             margin-top: 16px;
@@ -97,24 +44,9 @@
 </head>
 <body>
     <main>
-        <h1>Tea with Kuzana</h1>
-        <p>Kuzana has helped 15 Kenyan companies grow 2x in 12 weeks with systems thinking and investment. (like the ones above👆)</p>
-        <p>Join Kyle, our founder, for tea ☕️ to learn more about joining Kuzana batch5.</p>
-        <p>We invest in:</p>
-        <ul>
-            <li>Agri-processing &amp; Manufacturing</li>
-            <li>Logistics, Import &amp; Export</li>
-            <li>Retail &amp; D2C</li>
-            <li>Cosmetics &amp; Fashion</li>
-            <li>Hospitality &amp; Tourism</li>
-            <li>Construction</li>
-            <li>Fintech</li>
-        </ul>
-        <a id="tea-cta" class="cta-btn" href="https://form.kuzana.co/tea?source=direct&campaign=tea">Book your tea →</a>
-        <p class="redirect-note">Redirecting to the form... If it does not open automatically, tap the button above.</p>
-        <script>
-            if (window.__teaTarget) document.getElementById('tea-cta').href = window.__teaTarget;
-        </script>
+        <h1>Tea bookings are closed</h1>
+        <p>We're not taking tea bookings with Kyle right now. Thanks for your interest in Kuzana.</p>
+        <a class="cta-btn" href="/">Visit kuzana.co →</a>
     </main>
 </body>
 </html>
