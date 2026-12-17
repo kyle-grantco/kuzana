@@ -36,7 +36,8 @@ body[data-nav="pf"] .kz-nav a[data-nav="pf"],
 body[data-nav="res"] .kz-nav a[data-nav="res"],
 body[data-nav="ab"] .kz-nav a[data-nav="ab"],
 body[data-nav="inv"] .kz-nav a[data-nav="inv"],
-body[data-nav="ref"] .kz-nav a[data-nav="ref"]{text-decoration-color:#FE7272 !important}
+body[data-nav="ref"] .kz-nav a[data-nav="ref"],
+body[data-nav="faq"] .kz-nav a[data-nav="faq"]{text-decoration-color:#FE7272 !important}
 
 /* Resources disclosure: native click/keyboard support, enhanced hover on desktop. */
 .kz-resources{position:relative}
